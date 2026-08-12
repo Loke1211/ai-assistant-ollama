@@ -1,0 +1,15 @@
+services:
+  chatbot:
+    build: .
+    container_name: chatbot-assistant
+    ports:
+      - "5000:5000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.5}
+    volumes:
+      - chatbot_data:/app
+    restart: unless-stopped
+
+volumes:
+  chatbot_data:

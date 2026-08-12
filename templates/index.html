@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}AI Assistant{% endblock %}
+
+{% block content %}
+
+<section class="hero container py-5">
+
+    <div class="row align-items-center g-5">
+
+        <!-- Hero Content -->
+        <div class="col-lg-7">
+
+            <span class="badge bg-success-subtle text-success mb-3">
+                Local AI • Qwen 2.5
+            </span>
+
+            <h1 class="display-4 fw-bold">
+                AI Assistant
+            </h1>
+
+            <p class="lead text-secondary">
+                Ask questions about programming, technology, DevOps,
+                machine learning, general knowledge, and more.
+            </p>
+
+            <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}">
+                Start Chatting
+            </a>
+
+        </div>
+
+
+        <!-- AI Assistant Card -->
+        <div class="col-lg-5">
+
+            <div class="bot-card">
+
+                <div class="bot-face">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Assistant
+                </h3>
+
+                <p class="text-secondary">
+                    Your local AI assistant powered by Qwen 2.5.
+                    Ask questions and get helpful answers.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Features -->
+<section class="container pb-5">
+
+    <div class="row g-3">
+
+        <!-- AI Conversations -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h5>AI Conversations</h5>
+                <p>
+                    Ask questions and receive AI-generated answers
+                    using a local Qwen model.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- Technology -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h5>Technology</h5>
+                <p>
+                    Ask about programming, Docker, Kubernetes, AWS,
+                    Git, APIs, cloud computing and more.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- Machine Learning -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h5>Machine Learning</h5>
+                <p>
+                    Learn about machine learning, NLP, AI concepts
+                    and related technologies.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- Chat History -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h5>Chat History</h5>
+                <p>
+                    SQLite stores your conversations so you can
+                    access previous chats.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- Local AI -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h5>Local AI</h5>
+                <p>
+                    Runs through Ollama without requiring a paid
+                    cloud AI API.
+                </p>
+            </div>
+        </div>
+
+
+        <!-- Responsive UI -->
+        <div class="col-md-4">
+            <div class="feature-card h-100">
+                <h5>Responsive UI</h5>
+                <p>
+                    Clean and responsive interface for desktop
+                    and mobile devices.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <strong>🤖 AI Assistant</strong>
+
+        <span>
+            Powered by Qwen 2.5 • Ollama • Flask
+        </span>
+
+        <span>
+            © 2026 AI Assistant
+        </span>
+
+    </div>
+
+</footer>
+
+{% endblock %}

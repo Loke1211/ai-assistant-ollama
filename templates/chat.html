@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}AI Assistant{% endblock %}
+
+{% block content %}
+
+<div class="chat-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="brand">
+                <div class="brand-icon">🤖</div>
+
+                <div>
+                    <h5>AI Assistant</h5>
+                    <span>General AI Assistant</span>
+                </div>
+            </div>
+
+            <button class="new-chat-btn" onclick="newChat()">
+                <span>＋</span>
+                New Chat
+            </button>
+
+        </div>
+
+
+        <div class="conversation-section">
+
+            <div class="section-title">
+                <span>Recent Chats</span>
+            </div>
+
+
+            {% for c in conversations %}
+
+            <a class="conversation-item {% if active_conversation == c.id %}active{% endif %}"
+                href="{{ url_for('chat', conversation_id=c.id) }}">
+
+                <div class="conversation-icon">💬</div>
+
+                <div class="conversation-content">
+
+                    <div class="conversation-title">
+                        {{ c.title[:45] }}
+                    </div>
+
+                    <small>
+                        {{ c.created_at }}
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            {% else %}
+
+            <div class="empty-conversations">
+
+                <div>💬</div>
+
+                <p>No conversations yet</p>
+
+                <small>Start your first conversation</small>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="bot-status">
+
+                <span class="status-dot"></span>
+
+                <div>
+
+                    <strong>AI Assistant Online</strong>
+
+                    <small>Qwen AI • Local</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Chat -->
+    <main class="chat-main">
+
+
+        <!-- Header -->
+        <header class="chat-header">
+
+            <div class="header-info">
+
+                <div class="header-avatar">
+                    🤖
+                </div>
+
+                <div>
+
+                    <h5>AI Assistant</h5>
+
+                    <div class="header-status">
+
+                        <span class="online-dot"></span>
+
+                        Online · General AI Assistant
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <span class="model-badge">
+                    Qwen 2.5 3B
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- Messages -->
+        <div id="messages" class="messages">
+
+            {% if messages %}
+
+            {% for m in messages %}
+
+            <div class="message-row {{ m.sender }}">
+
+                <div class="message-avatar">
+
+                    {% if m.sender == "assistant" %}
+                    🤖
+                    {% else %}
+                    👤
+                    {% endif %}
+
+                </div>
+
+
+                <div class="message-content">
+
+                    <div class="message-name">
+
+                        {% if m.sender == "assistant" %}
+                        AI Assistant
+                        {% else %}
+                        You
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="message-bubble">
+                        {{ m.message }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            {% else %}
+
+
+            <!-- Welcome -->
+            <div class="welcome-chat">
+
+                <div class="welcome-icon">
+                    🤖
+                </div>
+
+
+                <h2>
+                    Welcome to AI Assistant
+                </h2>
+
+
+                <p>
+                    Your intelligent local AI assistant. Ask me anything.
+                </p>
+
+
+                <div class="suggestion-grid">
+
+
+                    <button
+                        onclick="document.getElementById('message-input').value='Explain artificial intelligence in simple words.'">
+
+                        <span>💡</span>
+
+                        Explain AI
+
+                    </button>
+
+
+                    <button
+                        onclick="document.getElementById('message-input').value='Write a Python program to check whether a number is prime.'">
+
+                        <span>💻</span>
+
+                        Write Code
+
+                    </button>
+
+
+                    <button
+                        onclick="document.getElementById('message-input').value='What is Docker and how does it work?'">
+
+                        <span>🐳</span>
+
+                        Explain Technology
+
+                    </button>
+
+
+                    <button
+                        onclick="document.getElementById('message-input').value='Give me some interesting general knowledge questions.'">
+
+                        <span>📚</span>
+
+                        General Knowledge
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Input -->
+        <div class="input-area">
+
+            <form id="chat-form" class="chat-input">
+
+                <div class="input-wrapper">
+
+                    <input id="message-input" type="text" placeholder="Ask AI Assistant anything..." autocomplete="off">
+
+
+                    <button type="submit" class="send-btn" title="Send message">
+                        ➤
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <div class="input-hint">
+                AI Assistant can make mistakes. Verify important information.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+    window.ACTIVE_CONVERSATION =
+        {{ active_conversation | tojson }};
+</script>
+
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+{% endblock %}
