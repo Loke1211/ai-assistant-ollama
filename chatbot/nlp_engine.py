@@ -288,14 +288,13 @@ class ChatbotEngine:
 
         # Final fallback
         return (
-            (
-                "I can answer Python questions using my local AI model. "
-                "Try asking about Python syntax, data types, functions, "
-                "OOP, decorators, generators, exceptions, debugging, "
-                "Flask, Pandas, NumPy, pytest, or Docker."
-            ),
-            "fallback",
-            confidence
+    (
+        "I'm currently unable to connect to the local AI model. "
+        "Please try again in a moment."
+    ),
+    "fallback",
+    confidence
+
         )
 
     def respond(self, text, history=None):
@@ -308,7 +307,7 @@ class ChatbotEngine:
         messages = [
             {
                 "role": "system",
-                "content": PYTHON_INSTRUCTIONS
+                "content": AI_INSTRUCTIONS
             }
         ]
 
@@ -378,7 +377,7 @@ class ChatbotEngine:
         messages = [
             {
                 "role": "system",
-                "content": PYTHON_INSTRUCTIONS
+                "content": AI_INSTRUCTIONS
             }
         ]
 
